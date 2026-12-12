@@ -1,6 +1,6 @@
 ---
 name: study
-description: Study a batch of reels, TikToks or YouTube videos - extract the exact script, on-screen text, hook, structure and idea, find what worked, and save lessons. Use when the creator pastes links and says "check these", "learn from these", or "extract the ideas/scripts". Works in Claude Code and in Antigravity/Gemini.
+description: Study a batch of reels, TikToks or YouTube videos - extract the exact script, on-screen text, hook, structure and idea, find what worked, and save lessons. Use when the creator pastes links and says "check these", "learn from these", or "extract the ideas/scripts". Works in Claude Code, Codex and Antigravity/Gemini.
 ---
 
 # study: learn from videos

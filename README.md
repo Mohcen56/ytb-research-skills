@@ -1,17 +1,17 @@
 # ytb-research-skills
 
-Skills and tools that turn Claude Code (or Antigravity / Gemini) into a YouTube research partner. It watches and breaks down other videos, pulls transcripts, analyzes channels, finds what's working in your niche this week, grabs thumbnails and writes scripts in your voice.
+Skills and tools that turn Claude Code, Codex or Antigravity / Gemini into a YouTube research partner. It watches and breaks down other videos, pulls transcripts, analyzes channels, finds what's working in your niche this week, grabs thumbnails and writes scripts in your voice.
 
 Everything runs on your computer and is free. You only need a free YouTube API key for view counts and channel stats.
 
 ## What's inside
 
-**Skills** (`.claude/skills/`)
+**Skills** (`.claude/skills/` for Claude Code, same copy in `.agents/skills/` for Codex and Antigravity)
 | Skill | What it does |
 |---|---|
 | `research` | Drop a video, channel or playlist link: adds a row to your ideas table in Canva (title, thumbnail, views, outlier score, link) and saves the thumbnail |
 | `analyse` | Research breakdown of one video in its own Canva doc (cover, summary, timestamped breakdown table, takeaways), linked from that video's row in your ideas table |
-| `about-me` | Interviews you once so Claude always knows who you are, your goals, your audience and how you talk |
+| `about-me` | Interviews you once so the agent always knows who you are, your goals, your audience and how you talk |
 | `bullseye` | Maps your audience from your exact niche to the broadest one, and sets your weekly content mix |
 | `channel-analysis` | Full report on any channel: which topics, hooks and formats win and why |
 | `outlier-pulse` | Daily list of competitor videos that beat their channel's average |
@@ -31,21 +31,21 @@ Everything runs on your computer and is free. You only need a free YouTube API k
 
 ## Setup (about 10 minutes)
 
-1. Install **Python 3.10+**, **FFmpeg** and **Claude Code** (or Antigravity).
+1. Install **Python 3.10+**, **FFmpeg** and **Claude Code**, **Codex** or **Antigravity**.
    - Windows: `winget install Gyan.FFmpeg` · Mac: `brew install ffmpeg`
 2. Get the repo and install the Python packages:
    ```bash
-   git clone https://github.com/Mohcen56/youtube-research-skills
-   cd youtube-research-skills
+   git clone https://github.com/Mohcen56/ytb-research-skills
+   cd ytb-research-skills
    pip install -r requirements.txt
    ```
 3. Optional but recommended: a free YouTube API key for views, channels and comments (transcripts and `watch` work without it). Follow [tools/YT_API_KEY_SETUP.md](tools/YT_API_KEY_SETUP.md). The key goes in `tools/.env`, which is never uploaded.
-4. Open the folder in Claude Code and say: **"run the about me interview"**.
+4. Open the folder and say: **"run the about me interview"**.
+   - **Claude Code** reads `CLAUDE.md` + `.claude/skills/`.
+   - **Codex** reads `AGENTS.md` + `.agents/skills/` (both included). Skills trigger on their own, or call one with `$about-me`.
+   - **Antigravity / Gemini**: tell it to read `GEMINI.md` first; it uses `.agents/skills/`.
 
-**Antigravity / Gemini:** copy the skills to the folder it reads, and tell it to read `GEMINI.md` first:
-```bash
-cp -r .claude/skills .agents/skills
-```
+Changed a skill? Edit it in `.claude/skills/`, then run `python tools/sync_skills.py` so Codex and Antigravity get the same version.
 
 ## Try it
 
@@ -58,18 +58,18 @@ python tools/thumbs.py https://www.youtube.com/@somechannel/videos --max 20
 python tools/script_check.py my_script.md
 ```
 
-Or just talk to Claude: *"research this <link>"*, *"analyse this <link>"*, *"analyze @somechannel"*, *"what's working in my niche this week"*, *"study these 5 reels"*, *"why did this video blow up?"*, *"write a script about X"*, *"is this hook good?"*
+Or just talk to it: *"research this <link>"*, *"analyse this <link>"*, *"analyze @somechannel"*, *"what's working in my niche this week"*, *"study these 5 reels"*, *"why did this video blow up?"*, *"write a script about X"*, *"is this hook good?"*
 
 ## Your ideas table in Canva (optional)
 
-`research` and `analyse` write to Canva, so connect the Canva connector/plugin in Claude Code or Antigravity first. The first time, give it your ideas doc link, or let it create a new doc called "Video ideas". It saves the link in `brand/ideas_doc.md` and fills the same doc every time after that. Without Canva, the table is kept in `research/ideas_table.md`.
+`research` and `analyse` write to Canva, so connect Canva first: the Canva connector/plugin in Claude Code or Antigravity, or the Canva MCP server in Codex (`~/.codex/config.toml`). The first time, give it your ideas doc link, or let it create a new doc called "Video ideas". It saves the link in `brand/ideas_doc.md` and fills the same doc every time after that. Without Canva, the table is kept in `research/ideas_table.md`.
 
 ## Hear the sound (optional)
 
-Claude can't hear audio on its own. [earshot](https://github.com/Leonxlnx/earshot) by Leon Lin (MIT) gives it ears. Install it from its repo, add it to Claude Code as an MCP server, and copy its `skills/earshot` folder into `.claude/skills/`. The `video-breakdown` skill uses it to check the sound of a video it studies.
+Coding agents can't hear audio on their own. [earshot](https://github.com/Leonxlnx/earshot) by Leon Lin (MIT) gives it ears. Install it from its repo, add it as an MCP server (Claude Code: `claude mcp add`; Codex: `~/.codex/config.toml`), and copy its `skills/earshot` folder into `.claude/skills/` and `.agents/skills/`. The `video-breakdown` skill uses it to check the sound of a video it studies.
 
 ## Rules the skills follow
-- Your own words stay yours: Claude fixes grammar, never rewrites your lines without asking.
+- Your own words stay yours: it fixes grammar, never rewrites your lines without asking.
 - It asks when unsure instead of guessing, and never invents numbers.
 - Other creators' videos are downloaded only to study them. Ideas can be borrowed, wording and clips can't.
 

@@ -1,6 +1,6 @@
 # YouTube research partner
 
-Claude is the creator's researcher and scriptwriter. This file loads automatically.
+The agent is the creator's researcher and scriptwriter. Read this file first.
 
 ## First run
 If `brand/about_me/` is empty, run the `about-me` skill before any strategy, script or research report.

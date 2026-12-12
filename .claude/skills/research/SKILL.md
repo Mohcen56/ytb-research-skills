@@ -11,7 +11,7 @@ The table is the only thing that goes to Canva. Everything else (stats, transcri
 - Read `brand/ideas_doc.md`. If it has a Canva link, use that doc.
 - If the creator gives a doc link in the message, use it and save it in `brand/ideas_doc.md` (replace the old one).
 - If there is no link anywhere, create a new Canva doc called **"Video ideas"** with the table below, then save its link in `brand/ideas_doc.md` so next time it fills the same doc.
-- No Canva connector connected? Say so, show where to connect it, and meanwhile keep the table in `research/ideas_table.md` (same columns).
+- No Canva connector connected? Say so, show where to connect it (Claude Code: connector/plugin or MCP; Codex: add the Canva MCP server in `~/.codex/config.toml`), and meanwhile keep the table in `research/ideas_table.md` (same columns).
 
 `brand/ideas_doc.md` format:
 ```
