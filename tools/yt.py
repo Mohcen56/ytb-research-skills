@@ -16,12 +16,29 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REFS = os.path.join(ROOT, 'research')
 
 def key():
-    k = os.environ.get('YOUTUBE_API_KEY')
+    k = os.environ.get('YOUTUBE_API_KEY', '').strip().strip('"\'')
     env = os.path.join(ROOT, 'tools', '.env')
-    if not k and os.path.exists(env):
-        for line in open(env, encoding='utf-8'):
-            if line.strip().startswith('YOUTUBE_API_KEY='): k = line.split('=', 1)[1].strip().strip('"\'')
-    if not k: sys.exit('No YOUTUBE_API_KEY. Paste it into tools/.env as: YOUTUBE_API_KEY=your_key  (see tools/YT_API_KEY_SETUP.md)')
+    for p in (env, os.path.join(ROOT, '.env')):
+        if k: break
+        if not os.path.exists(p): continue
+        with open(p, encoding='utf-8-sig') as f:
+            for line in f:
+                s = line.strip()
+                if not s or s.startswith('#') or '=' not in s: continue
+                if s.startswith('export '): s = s[7:].strip()
+                name, val = s.split('=', 1)
+                if name.strip() == 'YOUTUBE_API_KEY':
+                    k = val.strip().strip('"\'')
+                    if k: break
+    if not k:
+        env_txt = env + '.txt'
+        if os.path.exists(env_txt):
+            hint = f'found {env_txt} — rename it to .env without .txt'
+        elif os.path.exists(env):
+            hint = f'found {env} without YOUTUBE_API_KEY=...'
+        else:
+            hint = f'{env} not found'
+        sys.exit(f'No YOUTUBE_API_KEY ({hint}). Paste it into tools/.env as: YOUTUBE_API_KEY=your_key  (see tools/YT_API_KEY_SETUP.md)')
     return k
 
 def api():
