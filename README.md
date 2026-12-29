@@ -31,6 +31,8 @@ Everything runs on your computer and is free. You only need a free YouTube API k
 
 ## Setup (about 10 minutes)
 
+Want to test a video or script before installing locally? [Paste a YouTube link or script to try the skills in your browser](https://socialistic.ai/en/skill/ytb-research-skills-463c6b?utm_source=github&utm_medium=readme&utm_campaign=20261220-trendy-video-script-tools&utm_content=hyperlink) (no Python, FFmpeg, or coding agent setup needed).
+
 1. Install **Python 3.10+**, **FFmpeg** and **Claude Code**, **Codex** or **Antigravity**.
    - Windows: `winget install Gyan.FFmpeg` · Mac: `brew install ffmpeg`
 2. Get the repo and install the Python packages:
